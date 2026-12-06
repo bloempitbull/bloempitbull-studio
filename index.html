@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloempitbull Studio — Custom Discord Bots</title>
+  <meta name="description" content="Bloempitbull Studio develops Discord bots for moderation, music, entertainment, AI and more. Custom bots from €49, optional hosting." />
+  <style>
+    :root {
+      --bg: #0d0b14;
+      --panel: #16121f;
+      --text: #e9e6f2;
+      --muted: #a49fb5;
+      --accent: #a855f7;
+      --accent-2: #22d3ee;
+      --border: #2a2438;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--accent-2); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(13, 11, 20, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; color: var(--text); text-decoration: none; font-size: 18px; }
+    .brand span { color: var(--accent); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent-2); }
+
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 96px 24px 72px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 60px);
+      line-height: 1.1;
+      margin: 0 0 20px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 34px;
+    }
+    .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #0d0b14;
+      box-shadow: 0 8px 30px rgba(168, 85, 247, 0.35);
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    section { max-width: 1080px; margin: 0 auto; padding: 72px 24px; }
+    h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+    .section-intro { color: var(--muted); max-width: 620px; margin: 0 0 40px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .card h3 { margin: 0 0 8px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .price-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 12px 40px rgba(168, 85, 247, 0.2);
+    }
+    .price-card h3 { margin: 0 0 6px; font-size: 18px; }
+    .price { font-size: 42px; font-weight: 800; margin: 10px 0 4px; }
+    .price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .price-card ul { list-style: none; padding: 0; margin: 0 0 26px; }
+    .price-card li {
+      padding-left: 24px;
+      position: relative;
+      margin-bottom: 10px;
+      color: #d6d2e2;
+      font-size: 15px;
+    }
+    .price-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .price-card .btn { margin-top: auto; text-align: center; }
+
+    .collab {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(34, 211, 238, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .contact-box p { color: var(--muted); max-width: 520px; margin: 0 auto 26px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer a { color: var(--muted); text-decoration: none; margin: 0 10px; }
+    footer a:hover { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">Bloempitbull <span>Studio</span></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">Bloempitbull Studio</span>
+    <h1>Discord bots that make your server run itself</h1>
+    <p>We build custom Discord bots for moderation, music, entertainment, AI and more — so communities stay simple to manage and members stay engaged.</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="#contact">Get a bot</a>
+      <a class="btn btn-ghost" href="#services">See what we build</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2>What we build</h2>
+    <p class="section-intro">Every bot is made for your server, your rules and your members.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Moderation</h3>
+        <p>Auto-moderation, warnings, mute and ban tools, logging and anti-raid protection that keeps your server calm.</p>
+      </div>
+      <div class="card">
+        <h3>Music</h3>
+        <p>High-quality music playback with queues, playlists and smooth voice channel integration.</p>
+      </div>
+      <div class="card">
+        <h3>Entertainment</h3>
+        <p>Games, giveaways, level systems and fun commands that keep members coming back.</p>
+      </div>
+      <div class="card">
+        <h3>AI</h3>
+        <p>AI-powered chat, image generation and smart assistants that live right inside your server.</p>
+      </div>
+      <div class="card">
+        <h3>Custom features</h3>
+        <p>Tickets, welcome flows, roles, dashboards — anything your community needs, built to fit.</p>
+      </div>
+      <div class="card">
+        <h3>Hosting</h3>
+        <p>Optional managed hosting so your bot stays online 24/7 without you touching a server.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Simple pricing</h2>
+    <p class="section-intro">One bot, one clear price. Hosting is optional and billed monthly or yearly.</p>
+    <div class="pricing">
+      <div class="price-card featured">
+        <h3>Custom Discord bot</h3>
+        <div class="price">€49</div>
+        <div class="meta">One-time · hosting excluded</div>
+        <ul>
+          <li>Built for your server</li>
+          <li>Moderation, music, entertainment, AI or custom features</li>
+          <li>Setup guidance included</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Order a bot</a>
+      </div>
+      <div class="price-card">
+        <h3>Hosting — monthly</h3>
+        <div class="price">Monthly</div>
+        <div class="meta">Optional add-on</div>
+        <ul>
+          <li>24/7 uptime</li>
+          <li>Managed updates</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Ask about hosting</a>
+      </div>
+      <div class="price-card">
+        <h3>Hosting — yearly</h3>
+        <div class="price">Yearly</div>
+        <div class="meta">Optional add-on</div>
+        <ul>
+          <li>24/7 uptime</li>
+          <li>Managed updates</li>
+          <li>Best value for long-term servers</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Ask about hosting</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="collab">
+      <h2>In collaboration with Brickit-</h2>
+      <p class="section-intro" style="margin: 0 auto;">Bloempitbull Studio works together with Brickit- on web and community projects.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Ready to upgrade your server?</h2>
+      <p>Tell us what your community needs and we'll build the bot for it. Email us with your server, the features you want and whether you need hosting.</p>
+      <a class="btn btn-primary" href="mailto:maxkiekens89@gmail.com">maxkiekens89@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>
+    Bloempitbull Studio — custom Discord bots. Bot: €49 excluding hosting. Optional hosting billed monthly or yearly. In collaboration with Brickit-.
+    <div style="margin-top: 12px;">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="mailto:maxkiekens89@gmail.com">Email</a>
+    </div>
+  </footer>
+</body>
+</html>
