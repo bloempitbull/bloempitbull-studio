@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Bloempitbull Studio</title>
+  <meta name="description" content="The terms that apply to orders and services from Bloempitbull Studio." />
+  <style>
+    :root {
+      --bg: #0d0b14;
+      --panel: #16121f;
+      --text: #e9e6f2;
+      --muted: #a49fb5;
+      --accent: #a855f7;
+      --accent-2: #22d3ee;
+      --border: #2a2438;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header a { color: var(--text); text-decoration: none; font-weight: 700; }
+    header nav a { color: var(--muted); font-weight: 500; margin-left: 18px; font-size: 15px; }
+    header nav a:hover { color: var(--accent-2); }
+    main { max-width: 780px; margin: 0 auto; padding: 56px 24px 80px; }
+    h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 8px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .updated { color: var(--muted); font-size: 14px; margin-bottom: 40px; }
+    h2 { font-size: 22px; margin: 40px 0 10px; }
+    p, li { color: #d6d2e2; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    a { color: var(--accent-2); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">Bloempitbull Studio</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Terms of Service</h1>
+    <p class="updated">Last updated: 6 December 2026</p>
+
+    <p>These Terms of Service apply to every order and every service provided by Bloempitbull Studio. By ordering a bot or hosting, you agree to them. If you order on behalf of a Discord server or a company, you confirm you are allowed to do so.</p>
+
+    <h2>1. Services</h2>
+    <p>Bloempitbull Studio develops custom Discord bots for moderation, music, entertainment, AI and related features, and can host them for you. The exact scope of a project (features, commands, integrations and timing) is agreed in writing before we start, by email or Discord. We also collaborate with Brickit- on certain projects. Where that is the case, we tell you in advance.</p>
+
+    <h2>2. Orders and payment</h2>
+    <ul>
+      <li>A custom bot costs <strong>€49, excluding hosting</strong>. Any extra work outside the agreed scope is quoted separately and only starts after you approve it.</li>
+      <li>Optional hosting is available for an additional <strong>monthly or yearly payment</strong>; the current price and billing period are confirmed with your order.</li>
+      <li>Prices are in euros. Unless stated otherwise, they exclude VAT and any other taxes or fees that may apply; where VAT applies, it is added on the invoice.</li>
+      <li>We start work once the order is confirmed in writing and the agreed amount (or agreed first payment) has been received.</li>
+      <li>Invoices are payable within 14 days unless agreed otherwise. For hosting, payment is due in advance of each billing period.</li>
+      <li>If a payment is overdue we may pause the service, after a reminder, until the amount is settled.</li>
+    </ul>
+
+    <h2>3. Delivery</h2>
+    <ul>
+      <li>We agree a delivery date when the order is confirmed. Development time depends on the complexity of the bot and on how quickly you provide the server access and information we need.</li>
+      <li>Delivery happens by inviting the bot to your server, by handing over the code, or both, as agreed.</li>
+      <li>You get a reasonable chance to test the bot and report defects. We fix errors in the delivered functionality at no extra cost; new wishes are new work and are quoted separately.</li>
+      <li>Risk of loss passes to you on delivery. Hosting begins on the start date we agree.</li>
+    </ul>
+
+    <h2>4. Acceptable use</h2>
+    <p>You may use our bots and hosting only for lawful purposes and in line with the Discord Terms of Service and Community Guidelines. In particular you may not:</p>
+    <ul>
+      <li>use a bot to harass, spam, scam, dox or harm other users;</li>
+      <li>use a bot to break Discord rules, evade bans or moderation, or infringe anyone's rights;</li>
+      <li>resell, sublicense or redistribute a custom bot, or its code, without our written permission;</li>
+      <li>attempt to break into, overload or reverse engineer our systems, or use them to attack others.</li>
+    </ul>
+    <p>We may suspend or end a service without refund if you seriously or repeatedly breach these rules, or if your use puts our systems or other users at risk.</p>
+
+    <h2>5. Hosting</h2>
+    <ul>
+      <li>Hosting is optional and billed monthly or yearly in advance. It covers running your bot on infrastructure we choose and keeping it online, updated and monitored.</li>
+      <li>Uptime depends on third-party providers. We aim for continuous availability but cannot guarantee it, and planned maintenance may cause short interruptions.</li>
+      <li>You are responsible for your own Discord server, its content and its members.</li>
+      <li>Either side may end hosting with 30 days' notice, effective at the end of the current billing period. Amounts already paid for a started period are not refunded.</li>
+      <li>On ending hosting we give you the bot's configuration and, if agreed, the code, and delete hosted data after the retention period in our Privacy Policy.</li>
+    </ul>
+
+    <h2>6. Liability</h2>
+    <ul>
+      <li>We deliver our work with care, but we do not guarantee that a bot will be free of every error or fit for a purpose we did not agree in writing.</li>
+      <li>We are not liable for indirect or consequential damage, such as lost members, lost revenue, lost data or reputational harm, or for problems caused by Discord, third-party services, your own server configuration or misuse of the bot.</li>
+      <li>Our total liability for any project is limited to the amount you paid us for that project in the twelve months before the event.</li>
+      <li>Nothing in these terms limits liability that cannot be limited by law, including for intent or gross negligence, and nothing here affects the statutory rights of consumers.</li>
+    </ul>
+
+    <h2>7. Changes and contact</h2>
+    <ul>
+      <li>We may update these Terms of Service when our services or the law change. The version on our website is the current one; terms agreed for an order that has already been confirmed remain in force for that order.</li>
+      <li>These terms are governed by Belgian law, without prejudice to the protection consumers have under the mandatory law of their own country.</li>
+      <li>Questions, complaints or notices about an order: <a href="mailto:maxkiekens89@gmail.com">maxkiekens89@gmail.com</a>.</li>
+    </ul>
+  </main>
+
+  <footer>
+    Bloempitbull Studio — custom Discord bots. Bot: €49 excluding hosting. Optional hosting billed monthly or yearly. In collaboration with Brickit-.<br />
+    <a href="mailto:maxkiekens89@gmail.com">maxkiekens89@gmail.com</a>
+  </footer>
+</body>
+</html>
